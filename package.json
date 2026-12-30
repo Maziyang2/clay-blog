@@ -9,8 +9,8 @@
     "build:sites": "astro build && node scripts/prepare-sites-build.mjs"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "^7.2.2",
+    "@astrojs/markdown-remark": "^7.4.0",
     "@phosphor-icons/core": "^2.1.1",
-    "astro": "^7.2.0"
+    "astro": "^7.5.5"
   }
 }
