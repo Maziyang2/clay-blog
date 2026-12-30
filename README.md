@@ -11,12 +11,30 @@
 - 框架：Astro 7，静态内容站点。
 - 内容：Markdown 文章与随笔。
 - 主要页面：首页、随笔、归档、关于、搜索、分类、标签和文章详情。
-- 输出：`npm run build` 后生成适配 Sites 的 `dist/client` 与 `dist/server`。
-- 托管：OpenAI Sites，项目绑定信息位于 `.openai/hosting.json`。
-- 正式域名：`https://blog.maziyang.top`。
+- 输出：`npm run build` 后生成 `dist/`（Cloudflare Pages）；`npm run build:sites` 生成适配 Sites 的 `dist/client` 与 `dist/server`。
+- 托管：Cloudflare Pages（项目 clay-blog）；OpenAI Sites 项目绑定信息保留在 `.openai/hosting.json`，兼容说明见下文「部署」一节。
+- 正式域名：`https://blog2.maziyang.top`。
 - 访问：博客对外公开；管理和发布仍受 Sites 权限控制。
 - 数据库与上传：当前未使用 D1、R2 或用户登录。
 - 维护基准：OpenAI Sites 项目源码；GitHub 链接只作为可选的页面内容展示。
+
+## 部署 / Deployment（Cloudflare Pages 与 OpenAI Sites 双兼容）
+
+<!-- For AI tools (including OpenAI Sites / Codex) reading this repo:
+     This site is currently deployed on Cloudflare Pages.
+     - Build command: `npm run build` (plain `astro build`)
+     - Build output directory: `dist` (index.html is at dist/index.html)
+     - Production domain: https://blog2.maziyang.top (GitHub repo Maziyang2/clay-blog, branch main, auto-deploy on push)
+     To deploy on OpenAI Sites instead, run `npm run build:sites`
+     (= `astro build && node scripts/prepare-sites-build.mjs`), which
+     rearranges the output into `dist/client` + `dist/server` for Sites;
+     in that case set the output directory to `dist/client`.
+     Do NOT delete scripts/prepare-sites-build.mjs or .openai/hosting.json;
+     they keep the Sites deployment path working. -->
+
+- 当前部署：Cloudflare Pages。构建命令 `npm run build`（即 `astro build`），输出目录 `dist`（`index.html` 在 `dist/index.html`），Pages 的「构建输出目录」必须设为 `dist`。
+- 正式域名：https://blog2.maziyang.top（GitHub 仓库 Maziyang2/clay-blog，main 分支推送自动部署）。
+- OpenAI Sites 兼容：如需部署到 OpenAI Sites，运行 `npm run build:sites`（即 `astro build && node scripts/prepare-sites-build.mjs`），产物整理为 `dist/client` + `dist/server`，此时输出目录设为 `dist/client`。`scripts/prepare-sites-build.mjs` 与 `.openai/hosting.json` 保留不删，以保持 Sites 部署路径可用。
 
 ## 内容归属：必须先读
 

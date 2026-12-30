@@ -9,6 +9,19 @@
 - OpenAI Sites 项目源码是维护和发布基准，GitHub 不是必要依赖；现有 GitHub 地址只视为可选的页面内容链接。
 - 不得提交密码、Token、API Key、Cookie、Session、私有证书、私人联系方式、精确住址、证件信息、内网地址或未公开项目资料。
 
+## 部署兼容 / Deployment compatibility
+
+<!-- For OpenAI Sites / Codex and other AI tools:
+     Current production hosting is Cloudflare Pages (domain
+     https://blog2.maziyang.top). Build: `npm run build` -> output `dist`.
+     For OpenAI Sites, use `npm run build:sites`
+     (astro build + scripts/prepare-sites-build.mjs) -> output
+     `dist/client` + `dist/server`; set output directory to `dist/client`.
+     Keep scripts/prepare-sites-build.mjs and .openai/hosting.json. -->
+
+- 当前生产托管为 Cloudflare Pages（https://blog2.maziyang.top）：`npm run build` 输出 `dist`，Pages 输出目录设 `dist`。
+- OpenAI Sites 部署用 `npm run build:sites`，输出 `dist/client` + `dist/server`，输出目录设 `dist/client`；脚本与 `.openai/hosting.json` 保留不删。
+
 ## 内容规则
 
 - 新增或修改文章前先读取 `ownership`。
