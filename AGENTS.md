@@ -17,10 +17,15 @@
      For OpenAI Sites, use `npm run build:sites`
      (astro build + scripts/prepare-sites-build.mjs) -> output
      `dist/client` + `dist/server`; set output directory to `dist/client`.
-     Keep scripts/prepare-sites-build.mjs and .openai/hosting.json. -->
+     Keep scripts/prepare-sites-build.mjs and .openai/hosting.json.
+     Parallel Cloudflare Workers deployment: wrangler.jsonc (Worker
+     "blog", static assets dist/); `npm run build` then
+     `npx wrangler deploy` (or `npm run deploy:workers`). Pages stays
+     production for blog2.maziyang.top. -->
 
 - 当前生产托管为 Cloudflare Pages（https://blog2.maziyang.top）：`npm run build` 输出 `dist`，Pages 输出目录设 `dist`。
 - OpenAI Sites 部署用 `npm run build:sites`，输出 `dist/client` + `dist/server`，输出目录设 `dist/client`；脚本与 `.openai/hosting.json` 保留不删。
+- Cloudflare Workers 并行部署：根目录 `wrangler.jsonc`（Worker 名 `blog`，静态资源 `dist`），`npm run build` 后 `npx wrangler deploy`（或 `npm run deploy:workers`）；生产仍为 Pages（blog2.maziyang.top），Workers 为将来动态功能预备。
 
 ## 内容规则
 

@@ -6,11 +6,15 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "build:sites": "astro build && node scripts/prepare-sites-build.mjs"
+    "build:sites": "astro build && node scripts/prepare-sites-build.mjs",
+    "deploy:workers": "astro build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@phosphor-icons/core": "^2.1.1",
     "astro": "^7.5.5"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
   }
 }

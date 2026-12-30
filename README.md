@@ -30,11 +30,17 @@
      rearranges the output into `dist/client` + `dist/server` for Sites;
      in that case set the output directory to `dist/client`.
      Do NOT delete scripts/prepare-sites-build.mjs or .openai/hosting.json;
-     they keep the Sites deployment path working. -->
+     they keep the Sites deployment path working.
+     A parallel Cloudflare Workers deployment also exists (wrangler.jsonc,
+     Worker name "blog", static assets from dist/): build with
+     `npm run build`, deploy with `npx wrangler deploy`
+     (or `npm run deploy:workers`). Pages remains production for
+     blog2.maziyang.top; Workers is for future dynamic features. -->
 
 - 当前部署：Cloudflare Pages。构建命令 `npm run build`（即 `astro build`），输出目录 `dist`（`index.html` 在 `dist/index.html`），Pages 的「构建输出目录」必须设为 `dist`。
 - 正式域名：https://blog2.maziyang.top（GitHub 仓库 Maziyang2/clay-blog，main 分支推送自动部署）。
 - OpenAI Sites 兼容：如需部署到 OpenAI Sites，运行 `npm run build:sites`（即 `astro build && node scripts/prepare-sites-build.mjs`），产物整理为 `dist/client` + `dist/server`，此时输出目录设为 `dist/client`。`scripts/prepare-sites-build.mjs` 与 `.openai/hosting.json` 保留不删，以保持 Sites 部署路径可用。
+- Cloudflare Workers 并行部署：仓库根目录 `wrangler.jsonc`（Worker 名 `blog`，静态资源目录 `dist`）。构建 `npm run build` 后运行 `npx wrangler deploy`（或一键 `npm run deploy:workers`）。当前生产仍是 Pages（blog2.maziyang.top），Workers 为将来动态功能预备，两者并存、互不影响。
 
 ## 内容归属：必须先读
 
